@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .SiteTitle }}</title>
+    <link href="/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <header>
+      <h1>{{ .SiteTitle }}</h1>
+      <div><a href="/logout">logout</a></div>
+    </header>
+    <main>
+    {{ range .Books}}
+    <div class="card">
+      <div class="artwork">
+        <img src="{{ .Artwork }}" alt="{{ .Title }} cover artwork">
+      </div>
+      <div>
+        <div class="title">{{ .Title }}</div>
+        <div class="author">{{ .Author }}</div>  
+      </div>
+     <div class="links">
+        <ul>
+          <li><a href="podcast://{{ .Link }}">Apple Podcasts</a></li>
+          <li><a href="pktc://subscribe/{{ .Link }}">Pocket Casts</a></li>
+          <li><a href="overcast://x-callback-url/add?url={{ .Link }}">Overcast</a></li>
+          <li><a href="downcast://{{ .Link }}">Downcast</a></li>
+        </ul>
+        <div>
+          <input id="linkField-{{ .Id }}" type="text" value="https://{{ .Link }}"> 
+          <button onclick="copyLink('linkField-{{ .Id }}')">&#128203;</button>
+        </div> 
+      </div> 
+    </div>
+    {{ end }}  
+    </main>
+    <footer>
+      <a href="/cookie">&#x1F36A; cookies</a>
+    </footer>
+  <script>
+    function copyLink(id) {
+      var copyText = document.getElementById(id);
+
+      copyText.select();
+      copyText.setSelectionRange(0, 99999); 
+
+      navigator.clipboard.writeText(copyText.value);
+   } 
+  </script>
+  </body>
+</html>

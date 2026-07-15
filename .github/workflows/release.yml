@@ -1,0 +1,41 @@
+name: Build & Release
+on:
+  push:
+    tags:
+      - 'v*'   
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Go environment
+        uses: actions/setup-go@v6
+        with:
+          go-version: '>=1.23.0'
+
+      # - name: Run tests
+      #   run: go test
+
+      - name: Build
+        run: go build -o ppl
+
+      - name: Archive binary
+        run: |
+          filename="ppl.tar.gz"
+          tar -czf ${filename} ppl
+          mkdir release
+          mv ${filename} release/
+
+      - name: Create release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: release/*
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

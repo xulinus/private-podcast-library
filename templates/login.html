@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>login</title>
+    <link href="css/login.css" rel="stylesheet">
+  </head>
+  <body>
+    <main>
+      
+      <form action="/" method="POST">
+        <div>
+          <label>user: </label>
+          <input type="text" name="user">
+        </div>
+        <div>
+          <label>pass: </label>
+          <input type="password" name="pass">
+        </div>
+        <button type="submit">login</button>  
+      </form>
+      
+      <div class="login-error {{ if .LoginError }}show{{ end }}">
+        Invalid user and/or password.
+      </div>
+
+      <div class="cookie">
+        <a href="/cookie">&#x1F36A; cookie</a>
+      </div>
+      
+    </main>
+  
+  </body>
+</html>
